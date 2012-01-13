@@ -1,4 +1,4 @@
-![bubble tree screenshot](http://driven-by-data.net/wp/wp-content/uploads/2011/06/Bildschirmfoto-2011-07-02-um-23.02.50.png bubbletree screenshot right)
+![bubble tree screenshot](https://a248.e.akamai.net/assets.github.com/img/845164a126fe2471d2de6f860324610e06ff7b97/687474703a2f2f64726976656e2d62792d646174612e6e65742f77702f77702d636f6e74656e742f75706c6f6164732f323031312f30362f42696c6473636869726d666f746f2d323031312d30372d30322d756d2d32332e30322e35302e706e6720627562626c65747265652073637265656e73686f74207269676874 bubbletree screenshot right)
 
 The BubbleTree can be used to display hierarchical (spending) data in an interactive visualization. The setup is easy and independent from the OpenSpending platform. However, there is an optional integration module to connect with data from the OpenSpending API.
 
