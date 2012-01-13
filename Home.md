@@ -1,1 +1,1 @@
-Welcome to the bubbletree wiki!
+* [Documentation](https://github.com/okfn/bubbletree/wiki/Bubble-Tree-Documentation)
