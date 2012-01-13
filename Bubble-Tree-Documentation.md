@@ -1,8 +1,14 @@
-![bubble tree screenshot](https://a248.e.akamai.net/assets.github.com/img/845164a126fe2471d2de6f860324610e06ff7b97/687474703a2f2f64726976656e2d62792d646174612e6e65742f77702f77702d636f6e74656e742f75706c6f6164732f323031312f30362f42696c6473636869726d666f746f2d323031312d30372d30322d756d2d32332e30322e35302e706e6720627562626c65747265652073637265656e73686f74207269676874 bubbletree screenshot right)
-
 The BubbleTree can be used to display hierarchical (spending) data in an interactive visualization. The setup is easy and independent from the OpenSpending platform. However, there is an optional integration module to connect with data from the OpenSpending API.
 
-## Requirements
+![bubble tree screenshot](https://a248.e.akamai.net/assets.github.com/img/845164a126fe2471d2de6f860324610e06ff7b97/687474703a2f2f64726976656e2d62792d646174612e6e65742f77702f77702d636f6e74656e742f75706c6f6164732f323031312f30362f42696c6473636869726d666f746f2d323031312d30372d30322d756d2d32332e30322e35302e706e6720627562626c65747265652073637265656e73686f74207269676874)
+
+Contents:
+
+* [Requirements](#requirements)
+* [Setup](#setup)
+* [Data format](#data-fmt)
+
+## Requirements<a name="requirements" />
 
 BubbleTree depends on the following JS libraries
 
@@ -12,7 +18,7 @@ BubbleTree depends on the following JS libraries
  - RaphaelJS
  - TweenJS
 
-## Setup
+## Setup<a name="setup" />
 
 
 
@@ -21,12 +27,14 @@ The constructor of the bubble chart takes just one argument, the configuration o
 
 Example:
 
-	new BubbleTree.Loader({
-		data: treeObj,
-		container: '#bubbletree'
-	});
+```javascript
+new BubbleTree.Loader({
+	data: treeObj,
+	container: '#bubbletree'
+});
+```
 
-### Data format
+### Data format<a name="data-fmt" />
 
 The BubbleTree expects the data in a linked tree structure. The core element in the tree are nodes which must at least consist of the properties *label* and *amount*:
 
@@ -66,7 +74,7 @@ Another way to identify the nodes is to assign them to a taxonomy by setting the
 		amount: 350000
 	}
 	
-### HTML Integration
+### HTML Integration<a name="html-integration" />
 
 You need to tell the BubbleTree at which point in the container HTML the visualization should be inserted. To do this, simply set the *container* property in configuration. The container can be either a HTML DOM node or a jQuery selector String 
 
@@ -75,7 +83,7 @@ You need to tell the BubbleTree at which point in the container HTML the visuali
 **Note:** The container element must be defined in the HTML page, the BubbleTree won't create it itself. 
 
 
-### Display Properties
+### Display Properties<a name="display" />
 
 * *bubbleType* - defines what class is used to render the bubbles. Possible values are plain, icon, donut. Can be either a String if the same type should be used for all bubbles or an array of strings if different bubble types should be used for different tree levels.
 
@@ -83,7 +91,7 @@ You need to tell the BubbleTree at which point in the container HTML the visuali
 		
 	config.bubbleType = ['donut', 'icon', 'donut']; 
 
-### Custom Styling
+### Custom Styling<a name="styling" />
 
 It is possible to change the default display properties of each bubble by setting up bubble styles. Bubble styles can be defined once for each taxonomy (e.g. COFOG) or for individual node ids. By now, you can use bubble styles to change the colors that come out of the API or to set up icon images for the bubbleType "icon". 
 * *bubbleStyles* - Object that holds bubble style declarations, grouped into taxonomies. 
@@ -108,25 +116,27 @@ There are two reserved words, that can't be used as taxonomy ids: *id* and *name
 
 
 
-## Appendix
+## Appendix<a name="appendx" />
 
-### Integration with OpenSpending API
+### Integration with OpenSpending API<a name="openspending" />
 
 If you want to connect the BubbleTree with OpenSpending data you might want to use the Aggregator class.
 
-	new Aggregator({
-		apiUrl: "http://org/api",
-		dataset: "cra",
-		drilldowns: ["cofog1", "cofog2"],
-		cuts: ['year:2008'],
-		breakdown: 'region',
-		callback: function(data) {
-			new BubbleTree.Loader({
-				data: data,
-				container: '#bubbletree'
-			});
-		}
-	});
+```javascript
+new Aggregator({
+	apiUrl: "http://org/api",
+	dataset: "cra",
+	drilldowns: ["cofog1", "cofog2"],
+	cuts: ['year:2008'],
+	breakdown: 'region',
+	callback: function(data) {
+		new BubbleTree.Loader({
+			data: data,
+			container: '#bubbletree'
+		});
+	}
+});
+```
 
 The following config variables can be used to change the data source:
 
@@ -141,7 +151,7 @@ For local testing purposes you can also use locally cached api call results by s
 * localApiCache - String, url to a locally stored API output JSON
 
 
-### Tooltip integration
+### Tooltip integration<a name="tooltips" />
 
 In the current implementation, tooltips are not part of the BubbleTree. Instead, the visualization provides a simple API for adding custom tooltips.
 
@@ -151,7 +161,8 @@ In the current implementation, tooltips are not part of the BubbleTree. Instead,
 		
 	}
 
-#### Event Handler
+#### Event Handler<a name="events" />
+
 The tooltip event handler can be set with the *tooltipCallback* property in the configuration (see above).
 The event handler must handle both the tooltip show and hide events. See index.html for an example implementation.
 
@@ -167,7 +178,7 @@ The following event properties are available
 
 
 
-## Basic setup
+## Basic setup<a name="basic-setup" />
 
 * Create an empty HTML page with a blank DIV in it that should be used as a container for the BubbleTree
 * Include the required JS libraries, which are
@@ -176,8 +187,7 @@ The following event properties are available
 	* RaphaelJS 1.5.2 (<http://raphaeljs.com/>)
 	* Tween.js (<https://github.com/sole/tween.js>)
 	* vis4.js (<https://bitbucket.org/gka/vis4.js>)
-* Include bubble
-
+* todo: finish tutorial
 
 ## Custom Taxonomy Styling (e.g. Icons)
 
