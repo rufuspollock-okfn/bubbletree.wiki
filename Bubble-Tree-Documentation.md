@@ -38,41 +38,49 @@ new BubbleTree.Loader({
 
 The BubbleTree expects the data in a linked tree structure. The core element in the tree are nodes which must at least consist of the properties *label* and *amount*:
 
-	rootNode = {
-		label: "Total budget",
-		amount: 1000000
-	}
+```javascript
+rootNode = {
+	label: "Total budget",
+	amount: 1000000
+}
+```
 	
 The child nodes then are (recursivly) inserted within the *children* array.
 
-	rootNode = {
-		label: "Total budget",
-		amount: 1000000,
-		children: [{
-			label: "Health",
-			amount: 650000
-		}, {
-			label: "Government",
-			amount: 350000
-		}]
-	}
+```javascript
+rootNode = {
+	label: "Total budget",
+	amount: 1000000,
+	children: [{
+		label: "Health",
+		amount: 650000
+	}, {
+		label: "Government",
+		amount: 350000
+	}]
+}
+```
 	
 You can also give the nodes unique identifier by setting the *id* property.
 
-	node = {
-		id: "gov"
-		label: "Government",
-		amount: 350000
-	}
+```javascript
+node = {
+	id: "gov"
+	label: "Government",
+	amount: 350000
+}
+```
 	
 Another way to identify the nodes is to assign them to a taxonomy by setting the *taxonomy* and *name* properties.
 
-	node = {
-		taxonomy: "cofog",
-		name: "05.3",
-		label: "Government",
-		amount: 350000
-	}
+```javascript
+node = {
+	taxonomy: "cofog",
+	name: "05.3",
+	label: "Government",
+	amount: 350000
+}
+```
 	
 ### HTML Integration<a name="html-integration" />
 
@@ -87,9 +95,13 @@ You need to tell the BubbleTree at which point in the container HTML the visuali
 
 * *bubbleType* - defines what class is used to render the bubbles. Possible values are plain, icon, donut. Can be either a String if the same type should be used for all bubbles or an array of strings if different bubble types should be used for different tree levels.
 
-	config.bubbleType = 'plain'
-		
-	config.bubbleType = ['donut', 'icon', 'donut']; 
+```javascript
+config.bubbleType = 'plain'
+```
+
+```javascript
+config.bubbleType = ['donut', 'icon', 'donut']; 
+```
 
 ### Custom Styling<a name="styling" />
 
@@ -98,23 +110,25 @@ It is possible to change the default display properties of each bubble by settin
 
 Example:
 
-	config.bubbleStyles = {
-		'cofog': BubbleTree.Styles.Cofog,
-		'itb-function': BubbleTree.Styles.ItbFunction,
-	};
+```javascript
+config.bubbleStyles = {
+	'cofog': BubbleTree.Styles.Cofog,
+	'itb-function': BubbleTree.Styles.ItbFunction,
+};
+```
 
 There are two reserved words, that can't be used as taxonomy ids: *id* and *name*. Both are used to directly apply styles to bubbles which don't belong to any taxonomy. In the following example, a color is defined for the node with the id "root". Also, all nodes with the name "italy-toscana" will get the color #dd333.
 
-	config.bubbleStyles = {
-		'id: {
-			'root: { color: '#cccccc' }
-		},
-		'name': {
-			'italy-toscana': { color: '#dd3333' }
-		}
+```javascript
+config.bubbleStyles = {
+	'id: {
+		'root: { color: '#cccccc' }
+	},
+	'name': {
+		'italy-toscana': { color: '#dd3333' }
 	}
-
-
+}
+```
 
 ## Appendix<a name="appendx" />
 
@@ -157,9 +171,11 @@ In the current implementation, tooltips are not part of the BubbleTree. Instead,
 
  * *initTooltip* - function that will initialize the tooltip for a given bubble.
  
-	function initTooltip(node, bubble) {
-		
-	}
+```javascript
+function initTooltip(node, bubble) {
+	
+}
+```
 
 #### Event Handler<a name="events" />
 
