@@ -130,6 +130,14 @@ config.bubbleStyles = {
 }
 ```
 
+### Bubble sorting<a name="sorting" />
+
+As per default the bubbles are sorted by amount in an alternating way: A,Z,B,Y,C,X,... with A-Z representing the bubbles sorted by amount in descending order. However, you can force sorting by label by setting the **sortBy** parameter to "label".
+
+```javascript
+config.sortBy = 'label';
+```
+
 ## Appendix<a name="appendx" />
 
 ### Integration with OpenSpending API<a name="openspending" />
