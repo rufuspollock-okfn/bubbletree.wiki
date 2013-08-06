@@ -29,8 +29,8 @@ Example:
 
 ```javascript
 new BubbleTree.Loader({
-	data: treeObj,
-	container: '#bubbletree'
+    data: treeObj,
+    container: '#bubbletree'
 });
 ```
 
@@ -40,48 +40,48 @@ The BubbleTree expects the data in a linked tree structure. The core element in 
 
 ```javascript
 rootNode = {
-	label: "Total budget",
-	amount: 1000000
+    label: "Total budget",
+    amount: 1000000
 }
 ```
-	
+    
 The child nodes then are (recursivly) inserted within the *children* array.
 
 ```javascript
 rootNode = {
-	label: "Total budget",
-	amount: 1000000,
-	children: [{
-		label: "Health",
-		amount: 650000
-	}, {
-		label: "Government",
-		amount: 350000
-	}]
+    label: "Total budget",
+    amount: 1000000,
+    children: [{
+        label: "Health",
+        amount: 650000
+    }, {
+        label: "Government",
+        amount: 350000
+    }]
 }
 ```
-	
+    
 You can also give the nodes unique identifier by setting the *id* property.
 
 ```javascript
 node = {
-	id: "gov"
-	label: "Government",
-	amount: 350000
+    id: "gov"
+    label: "Government",
+    amount: 350000
 }
 ```
-	
+    
 Another way to identify the nodes is to assign them to a taxonomy by setting the *taxonomy* and *name* properties.
 
 ```javascript
 node = {
-	taxonomy: "cofog",
-	name: "05.3",
-	label: "Government",
-	amount: 350000
+    taxonomy: "cofog",
+    name: "05.3",
+    label: "Government",
+    amount: 350000
 }
 ```
-	
+    
 ### HTML Integration<a name="html-integration" />
 
 You need to tell the BubbleTree at which point in the container HTML the visualization should be inserted. To do this, simply set the *container* property in configuration. The container can be either a HTML DOM node or a jQuery selector String 
@@ -106,9 +106,8 @@ config.bubbleType = ['donut', 'icon', 'donut'];
 ### Custom Styling<a name="styling" />
 
 It is possible to change the default display properties of each bubble by setting up bubble styles. Bubble styles can be defined once for each taxonomy (e.g. COFOG) or for individual node ids. By now, you can use bubble styles to change the colors that come out of the API or to set up icon images for the bubbleType "icon". 
-* *bubbleStyles* - Object that holds bubble style declarations, grouped into taxonomies. 
 
-Example:
+**Example:** Any node with the taxonomy "cofog1" would obtain the specified color and the icon:
 
 ```javascript
 config.bubbleStyles = {
@@ -131,12 +130,12 @@ There are two reserved words, that can't be used as taxonomy ids: *id* and *name
 
 ```javascript
 config.bubbleStyles = {
-	id: {
-		'root: { color: '#cccccc' }
-	},
-	name: {
-		'italy-toscana': { color: '#dd3333' }
-	}
+    id: {
+        'root: { color: '#cccccc' }
+    },
+    name: {
+        'italy-toscana': { color: '#dd3333' }
+    }
 }
 ```
 
@@ -156,17 +155,17 @@ If you want to connect the BubbleTree with OpenSpending data you might want to u
 
 ```javascript
 new Aggregator({
-	apiUrl: "http://org/api",
-	dataset: "cra",
-	drilldowns: ["cofog1", "cofog2"],
-	cuts: ['year:2008'],
-	breakdown: 'region',
-	callback: function(data) {
-		new BubbleTree.Loader({
-			data: data,
-			container: '#bubbletree'
-		});
-	}
+    apiUrl: "http://org/api",
+    dataset: "cra",
+    drilldowns: ["cofog1", "cofog2"],
+    cuts: ['year:2008'],
+    breakdown: 'region',
+    callback: function(data) {
+        new BubbleTree.Loader({
+            data: data,
+            container: '#bubbletree'
+        });
+    }
 });
 ```
 
@@ -191,7 +190,7 @@ In the current implementation, tooltips are not part of the BubbleTree. Instead,
  
 ```javascript
 function initTooltip(node, bubble) {
-	
+    
 }
 ```
 
@@ -216,11 +215,11 @@ The following event properties are available
 
 * Create an empty HTML page with a blank DIV in it that should be used as a container for the BubbleTree
 * Include the required JS libraries, which are
-	* jQuery 1.5.2 (<http://www.jquery.org>)
-	* jQuery History (<http://tkyk.github.com/jquery-history-plugin/>)
-	* RaphaelJS 1.5.2 (<http://raphaeljs.com/>)
-	* Tween.js (<https://github.com/sole/tween.js>)
-	* vis4.js (<https://bitbucket.org/gka/vis4.js>)
+    * jQuery 1.5.2 (<http://www.jquery.org>)
+    * jQuery History (<http://tkyk.github.com/jquery-history-plugin/>)
+    * RaphaelJS 1.5.2 (<http://raphaeljs.com/>)
+    * Tween.js (<https://github.com/sole/tween.js>)
+    * vis4.js (<https://bitbucket.org/gka/vis4.js>)
 * todo: finish tutorial
 
 ## Custom Taxonomy Styling (e.g. Icons)
@@ -237,8 +236,7 @@ The icons are stored in /icons/ folder in standard SVG format. However, there ar
 The icon filenames are arbitrary. The mapping between taxonomies and icons is done at JavaScript side by defining the *bubbleStyle* property in the configuration (see above), which is a three level nested dictionary
 
 * *taxonomy_id* => *nodeStyles*
-	* *node_name* => *styles*
-		* *styles* is a dictionary of visual properties to their actual values, e.g. 'color' = '#dd0000'
+    * *node_name* => *styles*
+        * *styles* is a dictionary of visual properties to their actual values, e.g. 'color' = '#dd0000'
 
 Please see index.html and style.cofog.js for a working example.
-
