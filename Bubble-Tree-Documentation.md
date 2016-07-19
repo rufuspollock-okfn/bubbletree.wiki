@@ -131,7 +131,7 @@ There are two reserved words, that can't be used as taxonomy ids: *id* and *name
 ```javascript
 config.bubbleStyles = {
     id: {
-        'root: { color: '#cccccc' }
+        'root': { color: '#cccccc' }
     },
     name: {
         'italy-toscana': { color: '#dd3333' }
