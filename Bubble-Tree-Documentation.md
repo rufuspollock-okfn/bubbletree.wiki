@@ -45,8 +45,8 @@ rootNode = {
 }
 ```
     
-The child nodes then are (recursivly) inserted within the *children* array.
-
+The child nodes then are (recursivly) inserted within the *children* array.**
+**Note : At least three children should be added on all levels otherwise it gives an exception of amount/rightNode undefined. add dummy child with label 0 and amount 0.
 ```javascript
 rootNode = {
     label: "Total budget",
